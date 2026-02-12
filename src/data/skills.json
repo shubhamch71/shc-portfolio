@@ -1,0 +1,41 @@
+{
+  "groups": [
+    {
+      "name": "Infrastructure & Cloud",
+      "skills": [
+        { "name": "Kubernetes", "level": 90 },
+        { "name": "Terraform", "level": 85 },
+        { "name": "AWS", "level": 88 },
+        { "name": "Docker", "level": 92 },
+        { "name": "Linux", "level": 90 }
+      ]
+    },
+    {
+      "name": "Observability & SRE",
+      "skills": [
+        { "name": "Prometheus", "level": 85 },
+        { "name": "Grafana", "level": 80 },
+        { "name": "ELK Stack", "level": 75 },
+        { "name": "Datadog", "level": 70 }
+      ]
+    },
+    {
+      "name": "CI/CD & GitOps",
+      "skills": [
+        { "name": "GitHub Actions", "level": 85 },
+        { "name": "ArgoCD", "level": 80 },
+        { "name": "Jenkins", "level": 75 },
+        { "name": "Flux", "level": 65 }
+      ]
+    },
+    {
+      "name": "AI / ML (Learning)",
+      "skills": [
+        { "name": "Python", "level": 70 },
+        { "name": "LangChain", "level": 40 },
+        { "name": "MLflow", "level": 35 },
+        { "name": "Kubeflow", "level": 30 }
+      ]
+    }
+  ]
+}

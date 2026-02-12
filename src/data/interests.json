@@ -1,0 +1,12 @@
+{
+  "categories": [
+    {
+      "name": "Currently Exploring",
+      "items": ["LLMOps", "RAG Architectures", "AI Agents", "MLOps Pipelines"]
+    },
+    {
+      "name": "Core Interests",
+      "items": ["Platform Engineering", "Cloud Native", "DevSecOps", "AIOps"]
+    }
+  ]
+}

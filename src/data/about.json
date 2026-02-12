@@ -1,0 +1,10 @@
+{
+  "name": "Your Name",
+  "title": "SRE / Platform Engineer / MLOps",
+  "summary": "Sharp executive summary here — 2-3 sentences max. Infrastructure engineer with a passion for building reliable, scalable systems and a growing focus on MLOps and AI infrastructure.",
+  "stats": [
+    { "label": "Years Active", "value": "8+", "status": "healthy" },
+    { "label": "Systems Managed", "value": "40+", "status": "healthy" },
+    { "label": "Certs Earned", "value": "12", "status": "healthy" }
+  ]
+}

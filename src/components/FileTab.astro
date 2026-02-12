@@ -1,0 +1,53 @@
+---
+interface Props {
+  filename: string;
+}
+
+const { filename } = Astro.props;
+---
+
+<div class="file-tab">
+  <div class="tab active">
+    <svg class="tab-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M3.5 1A1.5 1.5 0 002 2.5v11A1.5 1.5 0 003.5 15h9a1.5 1.5 0 001.5-1.5V5.621a1.5 1.5 0 00-.44-1.06L10.44 1.44A1.5 1.5 0 009.378 1H3.5z"/>
+    </svg>
+    <span>{filename}</span>
+  </div>
+</div>
+
+<style>
+  .file-tab {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    overflow-x: auto;
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    color: var(--text-secondary);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+    background-color: var(--bg-surface);
+  }
+
+  .tab-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--text-muted);
+  }
+
+  .tab.active .tab-icon {
+    color: var(--accent);
+  }
+</style>

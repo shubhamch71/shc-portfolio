@@ -1,0 +1,53 @@
+---
+import SkillBar from './SkillBar.astro';
+
+interface Skill {
+  name: string;
+  level: number;
+}
+
+interface Props {
+  name: string;
+  skills: Skill[];
+}
+
+const { name, skills } = Astro.props;
+---
+
+<div class="skill-group">
+  <h3 class="group-name">{name}</h3>
+  <div class="skills-list">
+    {skills.map((skill) => (
+      <SkillBar name={skill.name} level={skill.level} />
+    ))}
+  </div>
+</div>
+
+<style>
+  .skill-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .skill-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .group-name {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--syntax-comment);
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+  }
+
+  .group-name::before {
+    content: '# ';
+    color: var(--text-muted);
+  }
+
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+</style>

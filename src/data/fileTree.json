@@ -1,0 +1,21 @@
+{
+  "items": [
+    { "id": "about", "name": "about.yaml", "type": "file" },
+    { "id": "skills", "name": "skills.yaml", "type": "file" },
+    { "id": "experience", "name": "experience.yaml", "type": "file" },
+    { "id": "education", "name": "education.yaml", "type": "file" },
+    { "id": "certs", "name": "certs.yaml", "type": "file" },
+    { "id": "interests", "name": "interests.yaml", "type": "file" },
+    { "id": "links", "name": "links.yaml", "type": "file" },
+    {
+      "id": "experiments",
+      "name": "experiments",
+      "type": "folder",
+      "children": [
+        { "id": "exp-rag-pipeline", "name": "rag-pipeline.md", "type": "file" },
+        { "id": "exp-k8s-mlops", "name": "k8s-mlops.md", "type": "file" },
+        { "id": "exp-fine-tuning", "name": "fine-tuning.md", "type": "file" }
+      ]
+    }
+  ]
+}

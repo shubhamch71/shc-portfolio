@@ -1,0 +1,161 @@
+---
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  title: string;
+  status: 'completed' | 'in-progress' | 'planned';
+  date: string;
+  tags: string[];
+  summary: string;
+  link?: string;
+  type: 'blog' | 'project';
+}
+
+const { title, status, date, tags, summary, link, type } = Astro.props;
+
+function formatDate(d: string): string {
+  const [year, month] = d.split('-');
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${monthNames[parseInt(month) - 1]} ${year}`;
+}
+
+const typeIcon = type === 'blog' ? 'article' : 'code';
+---
+
+<div class="experiment-card card-stagger">
+  <div class="card-top">
+    <div class="card-meta">
+      <span class="type-badge">{type}</span>
+      <StatusBadge status={status} pulse={status === 'in-progress'} />
+    </div>
+    <span class="exp-date">{formatDate(date)}</span>
+  </div>
+  <h4 class="exp-title">{title}</h4>
+  <p class="exp-summary">{summary}</p>
+  <div class="card-bottom">
+    <div class="exp-tags">
+      {tags.map((tag) => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+    {link && (
+      <a href={link} target="_blank" rel="noopener noreferrer" class="exp-link">
+        View
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3.75 2h3.5a.75.75 0 010 1.5H4.5v8h8V8.75a.75.75 0 011.5 0v3.5A1.75 1.75 0 0112.25 14h-8.5A1.75 1.75 0 012 12.25v-8.5C2 2.784 2.784 2 3.75 2zm6.854.22a.75.75 0 011.396.53v3.5a.75.75 0 01-1.5 0V4.56L7.28 7.78a.75.75 0 01-1.06-1.06l3.22-3.22h-1.69a.75.75 0 010-1.5h3.5l-.146.03z"/>
+        </svg>
+      </a>
+    )}
+  </div>
+</div>
+
+<style>
+  .experiment-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .experiment-card:hover {
+    border-color: var(--accent);
+    background-color: var(--bg-surface-hover);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .type-badge {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 2px 8px;
+    background-color: var(--bg-surface-hover);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    text-transform: lowercase;
+  }
+
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .exp-title {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    line-height: var(--leading-tight);
+  }
+
+  .exp-summary {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+    gap: 8px;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    padding: 1px 6px;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+  }
+
+  .exp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .exp-link:hover {
+    color: var(--accent-hover);
+  }
+
+  .exp-link svg {
+    width: 12px;
+    height: 12px;
+  }
+</style>

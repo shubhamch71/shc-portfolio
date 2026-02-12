@@ -1,0 +1,47 @@
+---
+interface Props {
+  status: string;
+  pulse?: boolean;
+}
+
+const { status, pulse = false } = Astro.props;
+
+const colorMap: Record<string, string> = {
+  active: 'var(--green)',
+  healthy: 'var(--green)',
+  completed: 'var(--green)',
+  'in-progress': 'var(--yellow)',
+  renewing: 'var(--yellow)',
+  planned: 'var(--text-muted)',
+  expired: 'var(--red)',
+};
+
+const dotColor = colorMap[status] || 'var(--text-muted)';
+---
+
+<span class:list={['status-badge', { 'status-active': pulse }]}>
+  <span class="dot" style={`background-color: ${dotColor}`} aria-hidden="true"></span>
+  <span class="label">{status}</span>
+</span>
+
+<style>
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .label {
+    text-transform: lowercase;
+  }
+</style>

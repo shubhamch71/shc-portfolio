@@ -1,0 +1,469 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FileTree from '../components/FileTree.svelte';
+import ThemeToggle from '../components/ThemeToggle.svelte';
+import MobileNav from '../components/MobileNav.svelte';
+import SectionWrapper from '../components/SectionWrapper.astro';
+import YamlHeader from '../components/YamlHeader.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import SkillGroup from '../components/SkillGroup.astro';
+import ExperienceEntry from '../components/ExperienceEntry.astro';
+import CertCard from '../components/CertCard.astro';
+import CertGrid from '../components/CertGrid.astro';
+import ExperimentCard from '../components/ExperimentCard.astro';
+import LinkCard from '../components/LinkCard.astro';
+import Footer from '../components/Footer.astro';
+
+import { getCollection } from 'astro:content';
+
+import fileTreeData from '../data/fileTree.json';
+import aboutData from '../data/about.json';
+import skillsData from '../data/skills.json';
+import educationData from '../data/education.json';
+import interestsData from '../data/interests.json';
+import linksData from '../data/links.json';
+
+const experienceEntries = (await getCollection('experience')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const certEntries = await getCollection('certs');
+const experimentEntries = await getCollection('experiments');
+
+const activeCerts = certEntries.filter(c => c.data.status === 'active').length;
+---
+
+<BaseLayout>
+  <!-- Mobile Navigation -->
+  <MobileNav items={fileTreeData.items} client:load />
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Explorer</span>
+        <ThemeToggle client:load />
+      </div>
+      <FileTree items={fileTreeData.items} client:load />
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-container">
+
+        <!-- About Section -->
+        <SectionWrapper id="about" filename="about.yaml">
+          <YamlHeader metadata={{
+            apiVersion: 'career/v1',
+            kind: 'About',
+            metadata: {
+              name: aboutData.name,
+              role: aboutData.title,
+            },
+          }} />
+          <p class="about-summary">{aboutData.summary}</p>
+          <div class="stats-grid">
+            {aboutData.stats.map((stat) => (
+              <div class="stat-card">
+                <div class="stat-value">{stat.value}</div>
+                <div class="stat-label">{stat.label}</div>
+                <StatusBadge status={stat.status} pulse={true} />
+              </div>
+            ))}
+          </div>
+        </SectionWrapper>
+
+        <!-- Skills Section -->
+        <SectionWrapper id="skills" filename="skills.yaml">
+          <YamlHeader metadata={{
+            apiVersion: 'career/v1',
+            kind: 'SkillMatrix',
+            metadata: {
+              domains: String(skillsData.groups.length),
+              updated: 'auto-sync',
+            },
+          }} />
+          {skillsData.groups.map((group) => (
+            <SkillGroup name={group.name} skills={group.skills} />
+          ))}
+        </SectionWrapper>
+
+        <!-- Experience Section -->
+        <SectionWrapper id="experience" filename="experience.yaml">
+          <YamlHeader metadata={{
+            apiVersion: 'career/v1',
+            kind: 'WorkHistory',
+            metadata: {
+              entries: String(experienceEntries.length),
+              status: 'active',
+            },
+          }} />
+          {experienceEntries.map((entry) => (
+            <ExperienceEntry
+              title={entry.data.title}
+              company={entry.data.company}
+              location={entry.data.location}
+              startDate={entry.data.startDate}
+              endDate={entry.data.endDate}
+              impact={entry.data.impact}
+              stack={entry.data.stack}
+            />
+          ))}
+        </SectionWrapper>
+
+        <!-- Education Section -->
+        <SectionWrapper id="education" filename="education.yaml">
+          <YamlHeader metadata={{
+            apiVersion: 'career/v1',
+            kind: 'Education',
+            metadata: {
+              entries: String(educationData.entries.length),
+            },
+          }} />
+          {educationData.entries.map((entry) => (
+            <div class="education-entry">
+              <h3 class="edu-degree">{entry.degree}</h3>
+              <div class="edu-meta">
+                <span class="edu-institution">{entry.institution}</span>
+                <span class="edu-sep">&middot;</span>
+                <span class="edu-year">{entry.year}</span>
+                <span class="edu-sep">&middot;</span>
+                <span class="edu-location">{entry.location}</span>
+              </div>
+            </div>
+          ))}
+        </SectionWrapper>
+
+        <!-- Certs Section -->
+        <SectionWrapper id="certs" filename="certs.yaml">
+          <YamlHeader metadata={{
+            apiVersion: 'career/v1',
+            kind: 'CertificateRegistry',
+            metadata: {
+              count: String(certEntries.length),
+              active: String(activeCerts),
+              status: 'all-active',
+            },
+          }} />
+          <CertGrid>
+            {certEntries.map((cert) => (
+              <CertCard
+                name={cert.data.name}
+                issuer={cert.data.issuer}
+                date={cert.data.date}
+                logo={cert.data.logo}
+                status={cert.data.status}
+                credlyUrl={cert.data.credlyUrl}
+              />
+            ))}
+          </CertGrid>
+        </SectionWrapper>
+
+        <!-- Interests Section -->
+        <SectionWrapper id="interests" filename="interests.yaml">
+          <YamlHeader metadata={{
+            apiVersion: 'career/v1',
+            kind: 'Interests',
+            metadata: {
+              categories: String(interestsData.categories.length),
+            },
+          }} />
+          {interestsData.categories.map((cat) => (
+            <div class="interest-category">
+              <h3 class="interest-name">{cat.name}</h3>
+              <div class="interest-items">
+                {cat.items.map((item) => (
+                  <span class="interest-tag">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </SectionWrapper>
+
+        <!-- Links Section -->
+        <SectionWrapper id="links" filename="links.yaml">
+          <YamlHeader metadata={{
+            apiVersion: 'career/v1',
+            kind: 'Links',
+            metadata: {
+              count: String(linksData.links.length),
+            },
+          }} />
+          <div class="links-list">
+            {linksData.links.map((link) => (
+              <LinkCard label={link.label} url={link.url} icon={link.icon} />
+            ))}
+          </div>
+        </SectionWrapper>
+
+        <!-- Experiments Section -->
+        <SectionWrapper id="experiments" filename="experiments/">
+          <YamlHeader metadata={{
+            apiVersion: 'lab/v1',
+            kind: 'ExperimentTracker',
+            metadata: {
+              total: String(experimentEntries.length),
+              status: 'tracking',
+            },
+          }} />
+          <div class="experiments-grid">
+            {experimentEntries.map((exp) => (
+              <ExperimentCard
+                title={exp.data.title}
+                status={exp.data.status}
+                date={exp.data.date}
+                tags={exp.data.tags}
+                summary={exp.data.summary}
+                link={exp.data.link}
+                type={exp.data.type}
+              />
+            ))}
+          </div>
+        </SectionWrapper>
+
+        <Footer />
+      </div>
+    </main>
+  </div>
+
+  <!-- Scroll tracking script -->
+  <script>
+    const sections = document.querySelectorAll('[data-section]');
+
+    // IntersectionObserver for active section tracking
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            window.dispatchEvent(
+              new CustomEvent('active-section', {
+                detail: { id: entry.target.id },
+              })
+            );
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -70% 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    // Section fade-in animation
+    const animObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.section-enter').forEach((el) => animObserver.observe(el));
+
+    // Skill bar fill animation
+    const skillObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    document.querySelectorAll('.skill-bar-fill').forEach((el) => skillObserver.observe(el));
+  </script>
+</BaseLayout>
+
+<style>
+  .app-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    background-color: var(--bg);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    flex-direction: column;
+    z-index: 30;
+  }
+
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-title {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .main-content {
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  .content-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar {
+      display: flex;
+    }
+    .main-content {
+      margin-left: 260px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .content-container {
+      padding-top: 3.5rem;
+    }
+  }
+
+  /* About section */
+  .about-summary {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+    margin-bottom: 1.5rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  /* Education section */
+  .education-entry {
+    padding: 0.75rem 0;
+  }
+
+  .edu-degree {
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .edu-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .edu-sep {
+    color: var(--text-muted);
+  }
+
+  .edu-institution {
+    color: var(--accent);
+  }
+
+  /* Interests section */
+  .interest-category {
+    margin-bottom: 1.25rem;
+  }
+
+  .interest-category:last-child {
+    margin-bottom: 0;
+  }
+
+  .interest-name {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--syntax-comment);
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+  }
+
+  .interest-name::before {
+    content: '# ';
+    color: var(--text-muted);
+  }
+
+  .interest-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .interest-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  /* Links section */
+  .links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Experiments section */
+  .experiments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    .experiments-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

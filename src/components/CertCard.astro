@@ -1,0 +1,115 @@
+---
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  name: string;
+  issuer: string;
+  date: string;
+  logo: string;
+  status: 'active' | 'expired' | 'renewing';
+  credlyUrl?: string;
+}
+
+const { name, issuer, date, logo, status, credlyUrl } = Astro.props;
+
+function formatDate(d: string): string {
+  const [year, month] = d.split('-');
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${monthNames[parseInt(month) - 1]} ${year}`;
+}
+---
+
+<div class="cert-card card-stagger">
+  <div class="card-header">
+    <img src={logo} alt={issuer} width="32" height="32" class="cert-logo" loading="lazy" />
+    <StatusBadge status={status} pulse={status === 'active'} />
+  </div>
+  <h4 class="cert-name">{name}</h4>
+  <p class="cert-issuer">{issuer}</p>
+  <div class="card-footer">
+    <span class="cert-date">{formatDate(date)}</span>
+    {credlyUrl && (
+      <a href={credlyUrl} target="_blank" rel="noopener noreferrer" class="verify-link">
+        Verify
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3.75 2h3.5a.75.75 0 010 1.5H4.5v8h8V8.75a.75.75 0 011.5 0v3.5A1.75 1.75 0 0112.25 14h-8.5A1.75 1.75 0 012 12.25v-8.5C2 2.784 2.784 2 3.75 2zm6.854.22a.75.75 0 011.396.53v3.5a.75.75 0 01-1.5 0V4.56L7.28 7.78a.75.75 0 01-1.06-1.06l3.22-3.22h-1.69a.75.75 0 010-1.5h3.5l-.146.03z"/>
+        </svg>
+      </a>
+    )}
+  </div>
+</div>
+
+<style>
+  .cert-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .cert-card:hover {
+    border-color: var(--accent);
+    background-color: var(--bg-surface-hover);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+  }
+
+  .cert-logo {
+    border-radius: var(--radius-sm);
+  }
+
+  .cert-name {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: var(--leading-tight);
+  }
+
+  .cert-issuer {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  .cert-date {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .verify-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .verify-link:hover {
+    color: var(--accent-hover);
+  }
+
+  .verify-link svg {
+    width: 12px;
+    height: 12px;
+  }
+</style>

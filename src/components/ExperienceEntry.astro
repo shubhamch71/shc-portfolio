@@ -1,0 +1,140 @@
+---
+interface Props {
+  title: string;
+  company: string;
+  location: string;
+  startDate: string;
+  endDate?: string;
+  impact: string[];
+  stack: string[];
+}
+
+const { title, company, location, startDate, endDate, impact, stack } = Astro.props;
+
+function formatDate(date: string): string {
+  const [year, month] = date.split('-');
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${monthNames[parseInt(month) - 1]} ${year}`;
+}
+
+const dateRange = endDate
+  ? `${formatDate(startDate)} — ${formatDate(endDate)}`
+  : `${formatDate(startDate)} — Present`;
+---
+
+<div class="experience-entry">
+  <div class="entry-header">
+    <h3 class="role-title">{title}</h3>
+    <span class="company">
+      <span class="at">@</span> {company}
+    </span>
+  </div>
+  <div class="entry-meta">
+    <span class="date-range">{dateRange}</span>
+    <span class="separator">·</span>
+    <span class="location">{location}</span>
+  </div>
+  <ul class="impact-list">
+    {impact.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+  <div class="tech-stack">
+    {stack.map((tech) => (
+      <span class="tech-tag">{tech}</span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .experience-entry {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .experience-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .experience-entry:first-child {
+    padding-top: 0;
+  }
+
+  .entry-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .role-title {
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .company {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--accent);
+  }
+
+  .at {
+    color: var(--text-muted);
+  }
+
+  .entry-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
+  .separator {
+    color: var(--text-muted);
+  }
+
+  .impact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem 0;
+  }
+
+  .impact-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+
+  .impact-list li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 2px 8px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+  }
+</style>

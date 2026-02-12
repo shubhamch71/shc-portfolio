@@ -1,0 +1,7 @@
+{
+  "links": [
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/yourprofile", "icon": "linkedin" },
+    { "label": "Credly", "url": "https://credly.com/users/yourprofile", "icon": "award" },
+    { "label": "GitHub", "url": "https://github.com/yourprofile", "icon": "github" }
+  ]
+}

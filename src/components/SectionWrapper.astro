@@ -1,0 +1,38 @@
+---
+import FileTab from './FileTab.astro';
+
+interface Props {
+  id: string;
+  filename: string;
+}
+
+const { id, filename } = Astro.props;
+---
+
+<section id={id} data-section class="section-wrapper section-enter">
+  <FileTab filename={filename} />
+  <div class="section-content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section-wrapper {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    background-color: var(--bg);
+  }
+
+  .section-content {
+    padding: 2rem;
+    max-width: 800px;
+  }
+
+  @media (max-width: 768px) {
+    .section-content {
+      padding: 1.25rem;
+    }
+  }
+</style>
